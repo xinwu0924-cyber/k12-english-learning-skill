@@ -1,0 +1,7 @@
+interface:
+  display_name: "Crayon 英语教学"
+  short_description: "K12 英语学习、自然拼读与教学材料"
+  default_prompt: "Use $crayon-english-teaching to build a textbook-aligned English study plan for my grade, exam goal, mistakes, and review cycle."
+
+policy:
+  allow_implicit_invocation: true
