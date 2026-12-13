@@ -176,3 +176,7 @@ Use these templates when producing student, parent, teacher, or exam artifacts. 
 ## Response Style
 
 Use Chinese headings for Chinese users. Use English examples only where learning output requires them. For younger students, reduce abstraction and use shorter tasks. For exam users, include timing and scoring criteria.
+
+## Evidence and direct requests
+
+Only report observed mastery or progress when supported by actual student work; distinguish user-reported results. Otherwise label as target or pending assessment. For direct artifact requests omit irrelevant plan fields. See content-quality.md.

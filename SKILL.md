@@ -1,13 +1,17 @@
 ---
-name: k12-english-learning
-description: China K12 English learning planner and tutor for Chinese primary, middle, and high school students. Use when the user asks for English study plans, textbook-version selection, grade-specific learning, preview, lesson key points, exam prep, mistake notebooks, review plans, vocabulary/grammar/reading/writing/listening/speaking practice, or K12英语学习、出版社选择、年级规划、预习、重点内容、考试、错题本、复盘.
+name: crayon-english-teaching
+description: China K12 English learning planner and tutor for Chinese primary, middle, and high school students. Use when the user asks for English study plans, textbook-version selection, grade-specific learning, preview, lesson key points, exam prep, mistake notebooks, review plans, vocabulary/grammar/reading/writing/listening/speaking practice, or phonics, CVC, pronunciation, teaching audio, worksheets, 自然拼读、英式发音、跟读音频、教学材料、K12英语学习、出版社选择、年级规划、预习、重点内容、考试、错题本、复盘.
 ---
 
-# K12 English Learning
+# Crayon 英语教学
 
 Use this skill to build China K12 English learning support that aligns school textbooks, national curriculum expectations, tutoring-style learning loops, and exam output. Treat it as a coaching system: diagnose first, then select textbook and grade path, then produce preview, teaching, practice, exam, mistake-book, and review artifacts.
 
 Do not claim direct access to private course outlines from New Oriental, Xueersi, Yuanfudao, or other tutoring institutions. Use their common public-facing patterns only: school synchronization, graded progression,讲练测评闭环, weak-point repair, exam-oriented output, and regular review.
+
+## Task Routing
+
+For direct requests (e.g. a word list, CVC audio, one exercise), skip unrelated diagnosis and textbook questions. Ask only for essential missing details. For phonics or audio, read `references/phonics-audio.md`. For all factual teaching materials and assessment feedback, read `references/content-quality.md`. Never claim a file was generated without verifying it exists. Follow explicit user preferences over defaults.
 
 ## Quick Workflow
 
@@ -88,7 +92,7 @@ Use spaced review and retrieval:
 
 ## Default Output Rules
 
-When the user asks for a study artifact, include:
+For full study plans, include the following; for narrow tasks, include only relevant fields:
 
 - Learner assumptions.
 - Textbook/grade alignment.

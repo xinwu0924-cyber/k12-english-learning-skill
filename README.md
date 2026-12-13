@@ -1,4 +1,4 @@
-# K12 English Learning Skill
+# Crayon 英语教学 Skill
 
 面向中国 K12 学生的英语学习 Skill。它把“教材版本识别、年级学段判断、预习、重点内容、考试、错题本、复盘”等能力组织成一条完整学习闭环，适合用于校内同步、单元预习、考试备考、错题整理和长期提分规划。
 
@@ -7,7 +7,7 @@
 ## 目录结构
 
 ```text
-k12-english-learning/
+crayon-english-teaching/
 ├── SKILL.md
 ├── README.md
 ├── agents/
@@ -28,20 +28,26 @@ k12-english-learning/
 - `references/learning-workflows.md`：学情诊断、预习、重点、考试、错题本、复盘等工作流。
 - `references/output-templates.md`：输出模板，包括预习、考试、错题、周复盘等。
 
+## V2 更新
+
+新增自然拼读、英式发音、音频样例确认及质量检查规范。参见 `references/phonics-audio.md` 和 `references/content-quality.md`。旧调用名已变更，安装目录使用 `crayon-english-teaching`；GitHub 仓库名称不变。
+
+macOS/Linux：将仓库文件复制到 `~/.codex/skills/crayon-english-teaching`，确认该目录直接包含 SKILL.md。Windows 示例使用当前用户目录 `$HOME`，请按实际下载路径调整。压缩包需自行打包，WorkBuddy 兼容性需实际验证。
+
 ## 安装步骤
 
 ### 方法一：复制到 Codex Skills 目录
 
-将整个 `k12-english-learning` 文件夹复制到 Codex 的 skills 目录：
+将整个 `crayon-english-teaching` 文件夹复制到 Codex 的 skills 目录：
 
 ```powershell
-Copy-Item -Recurse -LiteralPath "D:\code\2026\k12-english-learning" -Destination "C:\Users\yun\.codex\skills"
+Copy-Item -Recurse -LiteralPath "crayon-english-teaching" -Destination "$HOME\.codex\skills"
 ```
 
 如果目标目录已存在，可以先备份旧版本，再覆盖更新：
 
 ```powershell
-Copy-Item -Recurse -Force -LiteralPath "D:\code\2026\k12-english-learning" -Destination "C:\Users\yun\.codex\skills"
+Copy-Item -Recurse -Force -LiteralPath "crayon-english-teaching" -Destination "$HOME\.codex\skills"
 ```
 
 ### 方法二：从压缩包安装
@@ -49,7 +55,7 @@ Copy-Item -Recurse -Force -LiteralPath "D:\code\2026\k12-english-learning" -Dest
 如果你使用的是压缩包：
 
 ```powershell
-Expand-Archive -LiteralPath "D:\code\2026\k12-english-learning-skill.zip" -DestinationPath "C:\Users\yun\.codex\skills"
+Expand-Archive -LiteralPath "crayon-english-teaching.zip" -DestinationPath "$HOME\.codex\skills"
 ```
 
 ## 校验步骤
@@ -57,7 +63,7 @@ Expand-Archive -LiteralPath "D:\code\2026\k12-english-learning-skill.zip" -Desti
 安装后可运行校验脚本：
 
 ```powershell
-python -X utf8 C:\Users\yun\.codex\skills\.system\skill-creator\scripts\quick_validate.py C:\Users\yun\.codex\skills\k12-english-learning
+python -X utf8 "$HOME\.codex\skills\.system\skill-creator\scripts\quick_validate.py" "$HOME\.codex\skills\crayon-english-teaching"
 ```
 
 预期输出：
@@ -73,14 +79,14 @@ Skill is valid!
 在 Codex 对话中直接点名调用：
 
 ```text
-用 $k12-english-learning 给六年级人教版英语 Unit 3 做预习、重点、练习和复盘方案。
+用 $crayon-english-teaching 给六年级人教版英语 Unit 3 做预习、重点、练习和复盘方案。
 ```
 
 也可以不显式点名，只要问题包含 K12 英语学习、教材版本、预习、考试、错题本、复盘等触发场景，Codex 通常会自动使用该 Skill。
 
 ## 在 WorkBuddy 中使用
 
-WorkBuddy 支持通过技能市场添加和上传本地 Skill。推荐直接使用本项目打包好的 `k12-english-learning-skill.zip`，这样可以一次导入 `SKILL.md`、`agents/openai.yaml` 和所有 `references` 文件。
+WorkBuddy 支持通过技能市场添加和上传本地 Skill。如已自行打包，可使用 `crayon-english-teaching.zip`，这样可以一次导入 `SKILL.md`、`agents/openai.yaml` 和所有 `references` 文件。
 
 ### WorkBuddy 安装步骤
 
@@ -90,16 +96,16 @@ WorkBuddy 支持通过技能市场添加和上传本地 Skill。推荐直接使�
 4. 选择本地压缩包：
 
 ```text
-D:\code\2026\k12-english-learning-skill.zip
+crayon-english-teaching.zip
 ```
 
 5. 等待 WorkBuddy 完成导入。
-6. 在技能列表中确认出现 `K12 English Learning` 或 `k12-english-learning`。
+6. 在技能列表中确认出现 `Crayon 英语教学` 或 `crayon-english-teaching`。
 7. 启用该 Skill。
 8. 新建一个任务或对话，在提示词中显式写入：
 
 ```text
-使用 k12-english-learning Skill，帮我按教材、年级、预习、重点、考试、错题本和复盘顺序制定英语学习方案。
+使用 crayon-english-teaching Skill，帮我按教材、年级、预习、重点、考试、错题本和复盘顺序制定英语学习方案。
 ```
 
 如果 WorkBuddy 的界面文案发生变化，以页面中的“添加技能 / 上传技能 / 导入本地技能 / 启用技能”等同类入口为准。
@@ -109,7 +115,7 @@ D:\code\2026\k12-english-learning-skill.zip
 在 WorkBuddy 中，建议把需求写成“背景 + 目标 + 调用顺序 + 输出要求”。
 
 ```text
-使用 k12-english-learning Skill。
+使用 crayon-english-teaching Skill。
 
 学生背景：
 - 年级：七年级上
@@ -136,7 +142,7 @@ D:\code\2026\k12-english-learning-skill.zip
 #### 演示输入
 
 ```text
-使用 k12-english-learning Skill。
+使用 crayon-english-teaching Skill。
 
 请给七年级上外研版新标准英语 Module 1 My classmates 做一套完整学习方案。
 
@@ -150,7 +156,7 @@ D:\code\2026\k12-english-learning-skill.zip
 出版社选择 → 年级判断 → 学情诊断 → 预习 → 重点内容 → 专项突破 → 考试 → 错题本 → 复盘 → 家长反馈。
 ```
 
-#### 演示输出节选
+#### 演示输出节选（虚构演示，不代表真实测评）
 
 ```markdown
 **1. 教材版本判断**
@@ -249,7 +255,7 @@ D:\code\2026\k12-english-learning-skill.zip
 
 ### WorkBuddy 使用小技巧
 
-- 第一次运行时，尽量显式写“使用 k12-english-learning Skill”。
+- 第一次运行时，尽量显式写“使用 crayon-english-teaching Skill”。
 - 如果只想做某一步，可以写“只调用错题本模块”或“只生成预习计划”。
 - 如果要连续学习多个单元，可以让 WorkBuddy 每次先输出“本次假设”，再进入学习方案。
 - 如果要给家长看，要求输出“家长反馈版”；如果要给老师看，要求输出“教学反馈版”。
@@ -290,10 +296,10 @@ D:\code\2026\k12-english-learning-skill.zip
 用户输入：
 
 ```text
-用 $k12-english-learning 先帮我判断教材版本：六年级上，北京，书上写着 PEP，小学英语，Unit 3 My weekend plan。
+用 $crayon-english-teaching 先帮我判断教材版本：六年级上，北京，书上写着 PEP，小学英语，Unit 3 My weekend plan。
 ```
 
-期望输出示例：
+期望输出示例（虚构演示，不代表真实测评）：
 
 ```markdown
 **教材判断**
@@ -313,7 +319,7 @@ D:\code\2026\k12-english-learning-skill.zip
 继续按六年级上学生的水平，判断这个单元应该达到什么学习目标，不要太难。
 ```
 
-期望输出示例：
+期望输出示例（虚构演示，不代表真实测评）：
 
 ```markdown
 **年级目标**
@@ -334,7 +340,7 @@ D:\code\2026\k12-english-learning-skill.zip
 孩子词汇能背但不会用，阅读题经常漏细节，作文句子比较单一。请先做学情诊断。
 ```
 
-期望输出示例：
+期望输出示例（虚构演示，不代表真实测评）：
 
 ```markdown
 **学情诊断**
@@ -360,7 +366,7 @@ D:\code\2026\k12-english-learning-skill.zip
 请生成 Unit 3 的预习计划，控制在 20 分钟内。
 ```
 
-期望输出示例：
+期望输出示例（虚构演示，不代表真实测评）：
 
 ```markdown
 **预习计划**
@@ -397,7 +403,7 @@ D:\code\2026\k12-english-learning-skill.zip
 请提炼这个单元的重点内容和易错点。
 ```
 
-期望输出示例：
+期望输出示例（虚构演示，不代表真实测评）：
 
 ```markdown
 **重点内容**
@@ -426,7 +432,7 @@ D:\code\2026\k12-english-learning-skill.zip
 针对“词汇会背但不会用”，做一个 15 分钟专项突破。
 ```
 
-期望输出示例：
+期望输出示例（虚构演示，不代表真实测评）：
 
 ```markdown
 **词汇使用专项**
@@ -456,7 +462,7 @@ D:\code\2026\k12-english-learning-skill.zip
 请按单元测标准，设计一份 20 分钟考前训练。
 ```
 
-期望输出示例：
+期望输出示例（虚构演示，不代表真实测评）：
 
 ```markdown
 **考试备考方案**
@@ -489,7 +495,7 @@ D:\code\2026\k12-english-learning-skill.zip
 错题：What are you going to do tonight? 孩子回答 I go to see a film. 请整理错题本。
 ```
 
-期望输出示例：
+期望输出示例（虚构演示，不代表真实测评）：
 
 ```markdown
 **错题记录**
@@ -515,7 +521,7 @@ D:\code\2026\k12-english-learning-skill.zip
 根据这周的学习，做一份一周复盘和下周计划。
 ```
 
-期望输出示例：
+期望输出示例（虚构演示，不代表真实测评）：
 
 ```markdown
 **一周复盘**
@@ -547,7 +553,7 @@ D:\code\2026\k12-english-learning-skill.zip
 请把上面的情况整理成家长能看懂的反馈。
 ```
 
-期望输出示例：
+期望输出示例（虚构演示，不代表真实测评）：
 
 ```markdown
 **家长反馈**
@@ -569,31 +575,31 @@ D:\code\2026\k12-english-learning-skill.zip
 ### 单元预习
 
 ```text
-用 $k12-english-learning 按【年级】【出版社/教材版本】【单元】生成一份预习计划，包含词汇、句型、语法观察、课文预测、自测题和上课重点听。
+用 $crayon-english-teaching 按【年级】【出版社/教材版本】【单元】生成一份预习计划，包含词汇、句型、语法观察、课文预测、自测题和上课重点听。
 ```
 
 ### 重点提炼
 
 ```text
-用 $k12-english-learning 提炼【年级】【教材版本】【单元/课文】的重点内容，按必会词汇、高频短语、核心句型、语法重点、易错点和练习输出。
+用 $crayon-english-teaching 提炼【年级】【教材版本】【单元/课文】的重点内容，按必会词汇、高频短语、核心句型、语法重点、易错点和练习输出。
 ```
 
 ### 考试备考
 
 ```text
-用 $k12-english-learning 根据【考试类型】【目标分数】【当前失分点】制定一份考前训练计划，包含题型优先级、限时训练、错题复测和考前 checklist。
+用 $crayon-english-teaching 根据【考试类型】【目标分数】【当前失分点】制定一份考前训练计划，包含题型优先级、限时训练、错题复测和考前 checklist。
 ```
 
 ### 错题本
 
 ```text
-用 $k12-english-learning 整理下面这道英语错题：题目是【题目】，孩子答案是【错误答案】，正确答案是【正确答案】。请输出错因分类、规则、类似例句、复测题和复习日期。
+用 $crayon-english-teaching 整理下面这道英语错题：题目是【题目】，孩子答案是【错误答案】，正确答案是【正确答案】。请输出错因分类、规则、类似例句、复测题和复习日期。
 ```
 
 ### 周复盘
 
 ```text
-用 $k12-english-learning 根据本周学习内容【内容】和错题【错题】生成一份一周复盘，包含已掌握、仍不稳定、典型错题、下周重点和复习安排。
+用 $crayon-english-teaching 根据本周学习内容【内容】和错题【错题】生成一份一周复盘，包含已掌握、仍不稳定、典型错题、下周重点和复习安排。
 ```
 
 ## 使用建议
